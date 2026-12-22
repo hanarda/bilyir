@@ -1,0 +1,37 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+max_line_length = 120
+trim_trailing_whitespace = true
+
+[*.{kt,kts}]
+# ktlint — Kotlin Coding Conventions
+max_line_length = 120
+ktlint_code_style = ktlint_official
+
+# KMP uyumlu kurallar — iOS/Android target ayrımı içeren dosyalar için
+# expect/actual blokları, platform-specific annotation'lar
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+# Multiline ifadeler için continuation indent
+ij_kotlin_continuation_indent_size = 4
+
+# Import sırası — stdlib önce, ardından üçüncü parti, ardından proje içi
+ij_kotlin_imports_layout = *,java.**,javax.**,kotlin.**,^
+
+[*.gradle.kts]
+max_line_length = 120
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+[*.yml]
+indent_size = 2
+indent_style = space

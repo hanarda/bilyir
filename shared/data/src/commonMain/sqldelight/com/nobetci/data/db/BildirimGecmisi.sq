@@ -1,0 +1,73 @@
+CREATE TABLE bildirim_gecmisi (
+    id TEXT NOT NULL PRIMARY KEY,
+    paket_adi TEXT NOT NULL,
+    baslik_hash TEXT NOT NULL,
+    govde_hash TEXT NOT NULL,
+    metin_uzunlugu INTEGER NOT NULL,
+    zaman_damgasi INTEGER NOT NULL,
+    yerel_kategori TEXT,
+    oncelik_seviyesi INTEGER NOT NULL DEFAULT 0,
+    gonderen_hash TEXT,
+    atanan_kategori TEXT NOT NULL,
+    guven_skoru REAL NOT NULL,
+    gerekce TEXT NOT NULL,
+    hangi_katman TEXT NOT NULL,
+    islem_suresi_ms INTEGER NOT NULL,
+    baslik TEXT,
+    govde TEXT
+);
+
+CREATE INDEX idx_bildirim_zaman ON bildirim_gecmisi(zaman_damgasi DESC);
+CREATE INDEX idx_bildirim_kategori ON bildirim_gecmisi(atanan_kategori);
+CREATE INDEX idx_bildirim_paket ON bildirim_gecmisi(paket_adi);
+
+insertBildirim:
+INSERT OR REPLACE INTO bildirim_gecmisi (
+    id,
+    paket_adi,
+    baslik_hash,
+    govde_hash,
+    metin_uzunlugu,
+    zaman_damgasi,
+    yerel_kategori,
+    oncelik_seviyesi,
+    gonderen_hash,
+    atanan_kategori,
+    guven_skoru,
+    gerekce,
+    hangi_katman,
+    islem_suresi_ms,
+    baslik,
+    govde
+) VALUES (
+    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+);
+
+selectAll:
+SELECT *
+FROM bildirim_gecmisi
+ORDER BY zaman_damgasi DESC;
+
+selectById:
+SELECT *
+FROM bildirim_gecmisi
+WHERE id = ?;
+
+selectByKategori:
+SELECT *
+FROM bildirim_gecmisi
+WHERE atanan_kategori = ?
+ORDER BY zaman_damgasi DESC;
+
+selectRecent:
+SELECT *
+FROM bildirim_gecmisi
+ORDER BY zaman_damgasi DESC
+LIMIT ?;
+
+deleteById:
+DELETE FROM bildirim_gecmisi
+WHERE id = ?;
+
+deleteAll:
+DELETE FROM bildirim_gecmisi;

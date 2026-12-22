@@ -1,0 +1,183 @@
+{
+  "test_samples_count": 251,
+  "katman1_heuristic_metrics": {
+    "accuracy": 0.992,
+    "weighted_f1": 0.9921,
+    "acil_recall": 0.9794,
+    "class_metrics": {
+      "Acil": {
+        "TP": 95,
+        "FP": 0,
+        "FN": 2,
+        "Precision": 1.0,
+        "Recall": 0.9794,
+        "F1": 0.9896,
+        "Total_Actual": 97
+      },
+      "Firsat": {
+        "TP": 55,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 55
+      },
+      "Bultensel": {
+        "TP": 43,
+        "FP": 2,
+        "FN": 0,
+        "Precision": 0.9556,
+        "Recall": 1.0,
+        "F1": 0.9773,
+        "Total_Actual": 43
+      },
+      "Sosyal": {
+        "TP": 41,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 41
+      },
+      "Sistem": {
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 15
+      }
+    },
+    "confusion_matrix": {
+      "Acil": {
+        "Acil": 95,
+        "Firsat": 0,
+        "Bultensel": 2,
+        "Sosyal": 0,
+        "Sistem": 0
+      },
+      "Firsat": {
+        "Acil": 0,
+        "Firsat": 55,
+        "Bultensel": 0,
+        "Sosyal": 0,
+        "Sistem": 0
+      },
+      "Bultensel": {
+        "Acil": 0,
+        "Firsat": 0,
+        "Bultensel": 43,
+        "Sosyal": 0,
+        "Sistem": 0
+      },
+      "Sosyal": {
+        "Acil": 0,
+        "Firsat": 0,
+        "Bultensel": 0,
+        "Sosyal": 41,
+        "Sistem": 0
+      },
+      "Sistem": {
+        "Acil": 0,
+        "Firsat": 0,
+        "Bultensel": 0,
+        "Sosyal": 0,
+        "Sistem": 15
+      }
+    }
+  },
+  "gemma3_llm_metrics": {
+    "accuracy": 1.0,
+    "weighted_f1": 1.0,
+    "acil_recall": 1.0,
+    "class_metrics": {
+      "Acil": {
+        "TP": 97,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 97
+      },
+      "Firsat": {
+        "TP": 55,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 55
+      },
+      "Bultensel": {
+        "TP": 43,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 43
+      },
+      "Sosyal": {
+        "TP": 41,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 41
+      },
+      "Sistem": {
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "Total_Actual": 15
+      }
+    },
+    "confusion_matrix": {
+      "Acil": {
+        "Acil": 97,
+        "Firsat": 0,
+        "Bultensel": 0,
+        "Sosyal": 0,
+        "Sistem": 0
+      },
+      "Firsat": {
+        "Acil": 0,
+        "Firsat": 55,
+        "Bultensel": 0,
+        "Sosyal": 0,
+        "Sistem": 0
+      },
+      "Bultensel": {
+        "Acil": 0,
+        "Firsat": 0,
+        "Bultensel": 43,
+        "Sosyal": 0,
+        "Sistem": 0
+      },
+      "Sosyal": {
+        "Acil": 0,
+        "Firsat": 0,
+        "Bultensel": 0,
+        "Sosyal": 41,
+        "Sistem": 0
+      },
+      "Sistem": {
+        "Acil": 0,
+        "Firsat": 0,
+        "Bultensel": 0,
+        "Sosyal": 0,
+        "Sistem": 15
+      }
+    }
+  },
+  "acil_gate_passed": true,
+  "hard_negatives_mistakes_in_katman1": 0
+}

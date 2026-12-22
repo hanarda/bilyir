@@ -1,0 +1,305 @@
+package com.nobetci.classification.test
+
+import com.nobetci.domain.Kategori
+
+data class NotificationTestCase(
+    val id: String,
+    val paketAdi: String,
+    val baslik: String,
+    val govde: String,
+    val expectedKategori: Kategori,
+)
+
+/**
+ * Otomatik regresyon testleri için 40 senaryodan oluşan sentetik bildirim test seti.
+ */
+object SyntheticDataset {
+    val testCases: List<NotificationTestCase> =
+        listOf(
+            // --- ACİL (8 Adet) ---
+            NotificationTestCase(
+                "a-1",
+                "com.banka.app",
+                "SMS Doğrulama Kodu",
+                "Giriş şifreniz: 49182. Kimseyle paylaşmayın.",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-2",
+                "com.isbank.iscep",
+                "Güvenlik Uyarısı",
+                "Yeni bir cihazdan hesabınıza erişim sağlandı.",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-3",
+                "com.akbank.android",
+                "Şifre Sıfırlama",
+                "Parola sıfırlama talebiniz başarıyla alındı.",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-4",
+                "com.garanti.pasaj",
+                "Kredi Kartı Harcaması",
+                "Kartınızdan 1.250 TL tutarında işlem yapıldı.",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-5",
+                "com.ziraat.ziraatmobile",
+                "Şüpheli İşlem Bildirimi",
+                "Şüpheli erişim nedeniyle kartınız geçici bloke edildi.",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-6",
+                "com.yapikredi.mobile",
+                "Onay Kodu",
+                "Mobil onay kodunuz: 839102. 3 dakika geçerlidir.",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-7",
+                "com.whatsapp",
+                "VIP: Annem",
+                "ACİL ARAMA: Lütfen hemen beni ara!",
+                Kategori.ACIL,
+            ),
+            NotificationTestCase(
+                "a-8",
+                "com.google.android.gms",
+                "İzinsiz Erişim Tespiti",
+                "Google hesabınızda olağandışı oturum açma tespiti.",
+                Kategori.ACIL,
+            ),
+            // --- FIRSAT (8 Adet) ---
+            NotificationTestCase(
+                "f-1",
+                "com.trendyol.app",
+                "Süper Fırsat Günleri",
+                "%50 net indirim sepette seni bekliyor!",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-2",
+                "com.hepsiburada",
+                "Kargo Bedava Kampanyası",
+                "Bugüne özel tüm siparişlerde kargo bedava.",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-3",
+                "com.getir",
+                "Gece İndirimi",
+                "50 TL ve üzeri alışverişe 25 TL kupon kazandın.",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-4",
+                "com.amazon.mShop.android.shopping",
+                "Özel Teklif",
+                "Favori ürünün fiyatı düştü, kaçırma!",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-5",
+                "com.ciceksepeti",
+                "Son Gün Fırsatları",
+                "Haftanın son fırsat ürünlerini hemen incele.",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-6",
+                "com.enerjisa.app",
+                "Fatura Son Ödeme Hatırlatması",
+                "Elektrik faturanızın son ödeme tarihi yarındır.",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-7",
+                "com.turkcell.imim",
+                "Fatura Hatırlatıcı",
+                "Aylık hat faturanız yayınlanmıştır.",
+                Kategori.FIRSAT,
+            ),
+            NotificationTestCase(
+                "f-8",
+                "com.migros.sanalmarket",
+                "Hafta Sonu Kampanyası",
+                "200 TL üzeri sepete sürpriz indirim kodu.",
+                Kategori.FIRSAT,
+            ),
+            // --- SOSYAL (8 Adet) ---
+            NotificationTestCase(
+                "s-1",
+                "com.whatsapp",
+                "Ahmet Yılmaz",
+                "Yarın akşamki halı saha maçına geliyor musun?",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-2",
+                "org.telegram.messenger",
+                "Yazılım Geliştiricileri",
+                "Mehmet yeni bir kod parçacığı paylaştı.",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-3",
+                "com.instagram.android",
+                "elife_s",
+                "Fotoğrafını beğendi ve bir yorum bıraktı.",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-4",
+                "com.twitter.android",
+                "Trend Konular",
+                "@teknoloji kullanıcısı senden bahsetti.",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-5",
+                "com.facebook.orca",
+                "Caner K.",
+                "Sana yeni bir mesaj gönderdi.",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-6",
+                "com.whatsapp",
+                "Lise Grubu",
+                "Gruba 3 yeni fotoğraf eklendi.",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-7",
+                "com.instagram.android",
+                "murat_tek",
+                "Seni bir hikayede etiketledi.",
+                Kategori.SOSYAL,
+            ),
+            NotificationTestCase(
+                "s-8",
+                "org.telegram.messenger",
+                "KMP Topluluğu",
+                "Canlı yayın sohbeti başladı.",
+                Kategori.SOSYAL,
+            ),
+            // --- SİSTEM (8 Adet) ---
+            NotificationTestCase(
+                "sys-1",
+                "android",
+                "Yazılım Güncellemesi Hazır",
+                "Android 15 sistem güncellemesini yüklemek için dokunun.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-2",
+                "com.android.systemui",
+                "Düşük Pil Uyarısı",
+                "Pil seviyesi %15 altına düştü. Pil tasarrufu açın.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-3",
+                "com.google.android.gms",
+                "Depolama Alanı Uyarısı",
+                "Cihaz depolama alanı dolmak üzere.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-4",
+                "android",
+                "Wi-Fi Bağlandı",
+                "Ev_Fiber ağına başarıyla bağlandı.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-5",
+                "com.android.providers.downloads",
+                "İndirme Tamamlandı",
+                "Nobetci_v1.0.apk dosyası indirildi.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-6",
+                "com.google.android.apps.photos",
+                "Yedekleme Tamamlandı",
+                "12 yeni fotoğraf buluta yedeklendi.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-7",
+                "android",
+                "Cihaz Güvenli",
+                "Google Play Protect taraması tamamlandı, tehdit yok.",
+                Kategori.SISTEM,
+            ),
+            NotificationTestCase(
+                "sys-8",
+                "com.android.systemui",
+                "Bluetooth Cihazı Bağlandı",
+                "AirPods Pro cihazına bağlandı.",
+                Kategori.SISTEM,
+            ),
+            // --- BÜLTENSEL (8 Adet) ---
+            NotificationTestCase(
+                "b-1",
+                "com.medium.reader",
+                "Günlük Teknoloji Bülteni",
+                "Bugünün öne çıkan yapay zeka makaleleri yayınlandı.",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-2",
+                "com.bundle.news",
+                "Günün Haber Özeti",
+                "Ekonomi ve gündemden son dakika gelişmeleri.",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-3",
+                "com.spotify.music",
+                "Haftalık Keşif Bülteni",
+                "Sana özel hazırlanan 30 yeni şarkı hazır.",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-4",
+                "com.duolingo",
+                "Haftalık Öğrenme Bülteni",
+                "Bu hafta 5 gün üst üste serini korudun!",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-5",
+                "com.youtube",
+                "Yeni Video Yayınlandı",
+                "Abone olduğunuz kanal yeni bir özet video yükledi.",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-6",
+                "com.substack.app",
+                "Haftalık Yazı Bülteni",
+                "Yazılım Mimarileri bülteninin 42. sayısı hazır.",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-7",
+                "com.pocket.read",
+                "Haftalık Okuma Listesi",
+                "Daha sonra okumak üzere kaydettiğin 4 makale.",
+                Kategori.BULTENSEL,
+            ),
+            NotificationTestCase(
+                "b-8",
+                "com.podcasts.app",
+                "Yeni Bölüm Yayınlandı",
+                "Teknoloji Sohbetleri podcast'inin 12. bölümü yayında.",
+                Kategori.BULTENSEL,
+            ),
+        )
+}

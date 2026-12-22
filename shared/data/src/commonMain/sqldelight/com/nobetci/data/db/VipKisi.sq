@@ -1,0 +1,50 @@
+CREATE TABLE vip_kisiler (
+    id TEXT NOT NULL PRIMARY KEY,
+    ad TEXT NOT NULL,
+    paket_adi_veya_identifier TEXT NOT NULL,
+    tip TEXT NOT NULL,
+    eklendigi_zaman INTEGER NOT NULL,
+    aktif_mi INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE INDEX idx_vip_identifier ON vip_kisiler(paket_adi_veya_identifier);
+
+insertVip:
+INSERT INTO vip_kisiler (
+    id,
+    ad,
+    paket_adi_veya_identifier,
+    tip,
+    eklendigi_zaman,
+    aktif_mi
+) VALUES (
+    ?, ?, ?, ?, ?, ?
+);
+
+selectAllVip:
+SELECT *
+FROM vip_kisiler
+ORDER BY eklendigi_zaman DESC;
+
+selectActiveVip:
+SELECT *
+FROM vip_kisiler
+WHERE aktif_mi = 1
+ORDER BY eklendigi_zaman DESC;
+
+selectVipByIdentifier:
+SELECT *
+FROM vip_kisiler
+WHERE paket_adi_veya_identifier = ? AND aktif_mi = 1;
+
+updateVipStatus:
+UPDATE vip_kisiler
+SET aktif_mi = ?
+WHERE id = ?;
+
+deleteVipById:
+DELETE FROM vip_kisiler
+WHERE id = ?;
+
+deleteAllVip:
+DELETE FROM vip_kisiler;

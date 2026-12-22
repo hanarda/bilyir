@@ -1,0 +1,15 @@
+{
+  "version": "1.1",
+  "chat_format": "Gemma 3 User-Prepend System Instruction",
+  "total_samples": 2506,
+  "train_count": 2004,
+  "val_count": 251,
+  "test_count": 251,
+  "category_distribution": {
+    "Sistem": 250,
+    "Acil": 875,
+    "Sosyal": 376,
+    "Bultensel": 503,
+    "Firsat": 502
+  }
+}

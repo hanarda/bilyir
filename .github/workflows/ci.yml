@@ -1,0 +1,151 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'release/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─────────────────────────────────────────────
+  # JOB 0: Kod stili ve statik analiz (ktlint)
+  # ─────────────────────────────────────────────
+  lint:
+    name: "Kod Stili — ktlintCheck"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: ktlintCheck
+        run: ./gradlew ktlintCheck
+
+  # ─────────────────────────────────────────────
+  # JOB 1: commonMain unit testleri
+  # Tüm shared:* modüllerinin platform-bağımsız testleri
+  # ─────────────────────────────────────────────
+  common-tests:
+    name: "Shared — commonTest"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Run commonTest (tüm shared:* modülleri)
+        run: ./gradlew jvmTest --continue
+
+      - name: Test sonuçlarını yükle
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-test-results
+          path: '**/build/reports/tests/**'
+          retention-days: 7
+
+  # ─────────────────────────────────────────────
+  # JOB 2: Android debug build
+  # ─────────────────────────────────────────────
+  android-build:
+    name: "Android — assembleDebug"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Android debug build
+        run: ./gradlew :androidApp:assembleDebug
+
+      - name: APK'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: androidApp/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
+
+  # ─────────────────────────────────────────────
+  # JOB 3: iOS framework build (macOS runner gerektirir)
+  # NobetciShared.framework üretimi + iosSimulatorArm64 build
+  # ─────────────────────────────────────────────
+  ios-build:
+    name: "iOS — NobetciShared.framework (Simulator)"
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: NobetciShared framework build (simulator)
+        run: >
+          ./gradlew
+          :shared:linkDebugFrameworkIosSimulatorArm64
+
+      - name: iOS shared:* commonTest (simulator)
+        run: >
+          ./gradlew
+          :shared:domain:iosSimulatorArm64Test
+          :shared:classification:iosSimulatorArm64Test
+          :shared:rules-engine:iosSimulatorArm64Test
+          --continue
+
+      - name: Framework artifact yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: NobetciShared-framework-simulator
+          path: shared/build/bin/iosSimulatorArm64/debugFramework/NobetciShared.framework
+          retention-days: 7

@@ -1,0 +1,43 @@
+CREATE TABLE acil_kurallar (
+    id TEXT NOT NULL PRIMARY KEY,
+    kural_adi TEXT NOT NULL,
+    anahtar_kelimeler TEXT NOT NULL,
+    hedef_paketler TEXT NOT NULL DEFAULT '',
+    aktif_mi INTEGER NOT NULL DEFAULT 1,
+    olusturulma_zamani INTEGER NOT NULL
+);
+
+insertKural:
+INSERT INTO acil_kurallar (
+    id,
+    kural_adi,
+    anahtar_kelimeler,
+    hedef_paketler,
+    aktif_mi,
+    olusturulma_zamani
+) VALUES (
+    ?, ?, ?, ?, ?, ?
+);
+
+selectAllKurallar:
+SELECT *
+FROM acil_kurallar
+ORDER BY olusturulma_zamani DESC;
+
+selectActiveKurallar:
+SELECT *
+FROM acil_kurallar
+WHERE aktif_mi = 1
+ORDER BY olusturulma_zamani DESC;
+
+updateKuralStatus:
+UPDATE acil_kurallar
+SET aktif_mi = ?
+WHERE id = ?;
+
+deleteKuralById:
+DELETE FROM acil_kurallar
+WHERE id = ?;
+
+deleteAllKurallar:
+DELETE FROM acil_kurallar;

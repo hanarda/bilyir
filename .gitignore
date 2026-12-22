@@ -1,0 +1,67 @@
+# IDE & Gradle / Kotlin build artifacts
+*.iml
+.kotlin/
+.gradle/
+**/build/
+!src/**/build/
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ipa
+*.hprof
+*.log
+
+# Local configuration & secrets (never commit)
+local.properties
+key.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+google-services.json
+GoogleService-Info.plist
+
+# Xcode / iOS
+xcuserdata/
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Large AI / LLM model weights & training outputs (>100MB GitHub limit)
+*.gguf
+*.task
+*.litertlm
+*.safetensors
+*.onnx
+*.tflite
+*.pt
+*.pth
+*.bin
+outputs/
+gemma3_270m_nobetci_merged/
+gemma3_270m_nobetci_gguf/
+
+# Python / Notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node & OS
+node_modules/
+.DS_Store
+Thumbs.db
+

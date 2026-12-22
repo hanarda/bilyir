@@ -1,0 +1,39 @@
+CREATE TABLE kullanici_tercihleri (
+    id TEXT NOT NULL PRIMARY KEY,
+    bildirim_id TEXT NOT NULL,
+    orijinal_kategori TEXT NOT NULL,
+    duzeltilen_kategori TEXT NOT NULL,
+    zaman_damgasi INTEGER NOT NULL,
+    not_metni TEXT
+);
+
+CREATE INDEX idx_tercih_bildirim ON kullanici_tercihleri(bildirim_id);
+
+insertGeriBildirim:
+INSERT INTO kullanici_tercihleri (
+    id,
+    bildirim_id,
+    orijinal_kategori,
+    duzeltilen_kategori,
+    zaman_damgasi,
+    not_metni
+) VALUES (
+    ?, ?, ?, ?, ?, ?
+);
+
+selectAllGeriBildirim:
+SELECT *
+FROM kullanici_tercihleri
+ORDER BY zaman_damgasi DESC;
+
+selectByBildirimId:
+SELECT *
+FROM kullanici_tercihleri
+WHERE bildirim_id = ?;
+
+deleteGeriBildirimById:
+DELETE FROM kullanici_tercihleri
+WHERE id = ?;
+
+deleteAllGeriBildirim:
+DELETE FROM kullanici_tercihleri;

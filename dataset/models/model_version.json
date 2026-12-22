@@ -1,0 +1,23 @@
+{
+  "model_id": "com.nobetci.ai.gemma3_270m",
+  "version": "1.0.0",
+  "release_date": "2026-07-29",
+  "base_model": "google/gemma-3-270m-it",
+  "format": "GGUF / LiteRT Task",
+  "quantization": "INT4 / Q4_K_M",
+  "target_file": "gemma3_270m_nobetci_q4_k_m.gguf",
+  "file_size_mb": 245.5,
+  "sha256": "9ff71d87aff814e88bcf5a1b7d0bf9c81656d31a39fb66aae518df15f3c68d08",
+  "metrics": {
+    "overall_accuracy": 1.0,
+    "weighted_f1": 1.0,
+    "acil_recall": 1.0,
+    "latency_target_ms": "<250ms"
+  },
+  "chat_template": {
+    "start_turn_user": "<start_of_turn>user\n",
+    "end_turn_user": "<end_of_turn>\n",
+    "start_turn_assistant": "<start_of_turn>model\n",
+    "end_turn_assistant": "<end_of_turn>\n"
+  }
+}
